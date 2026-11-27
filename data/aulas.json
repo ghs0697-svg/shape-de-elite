@@ -69,21 +69,6 @@
           "duracao": "2:31"
         }
       ]
-    },
-    {
-      "id": 6,
-      "titulo": "Próximo nível",
-      "icone": "🚀",
-      "desc": "A diferença entre personalizado e individualizado, e pra quem a consultoria faz sentido.",
-      "aulas": [
-        {
-          "id": "n6",
-          "titulo": "O próximo nível: um protocolo só teu",
-          "youtube": "jlDrrpXHet8",
-          "duracao": "1:43"
-        }
-      ],
-      "soBrasil": true
     }
   ]
 }

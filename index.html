@@ -27,7 +27,7 @@
     else { var s = localStorage.getItem('shape_lang'); if (IDIOMAS_APP.indexOf(s) >= 0) L = s; }
   } catch (e) {}
   window.APP_LANG = L;
-  window.APP_LANG_V = '120';
+  window.APP_LANG_V = '121';
   if (L !== 'pt') {
     document.documentElement.lang = L;
     document.write('<script src="i18n/' + L + '.js?v=' + window.APP_LANG_V + '"><\/script>');
@@ -2936,7 +2936,7 @@
 const API_BASE = 'https://shape-de-elite-api.vercel.app';
 // Versão dos dados: MESMO número do sw.js (CACHE_NAME e V). Vai no endereço dos JSON pra página nova nunca
 // rodar com catálogo velho guardado pelo navegador.
-const APP_V = '120';
+const APP_V = '121';
 const STORAGE_KEY = 'shapedeelite_v1';
 const CALC_URL = 'https://shapedeelite.com.br/calculadora/'; // calc avulsa externa (casa canônica, com prioridade)
 
@@ -4616,6 +4616,8 @@ function renderAulas() {
   if (!a) { c.innerHTML = '<div class="empty"><p>Carregando aulas...</p></div>'; return; }
 
   // Stats globais
+  // v121 (GH 27/11/2026, "4b"): a aula 6 "Próximo nível" (consultoria) saiu do data/aulas.json, junto com a ordem da v119 de não ter
+  // upsell da consultoria no Shape. Ficaram 5 módulos. O filtro soBrasil abaixo continua pra qualquer módulo futuro.
   // v111 (GH 18/11/2026): as 6 aulas novas. A 6 fala da consultoria, que não é vendida fora do Brasil: módulo com "soBrasil" some
   // pra quem usa o app em outro idioma, e a contagem acompanha.
   const mods = a.modulos.filter(m => !m.soBrasil || soBrasil());
