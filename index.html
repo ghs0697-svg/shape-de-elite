@@ -27,7 +27,7 @@
     else { var s = localStorage.getItem('shape_lang'); if (IDIOMAS_APP.indexOf(s) >= 0) L = s; }
   } catch (e) {}
   window.APP_LANG = L;
-  window.APP_LANG_V = '119';
+  window.APP_LANG_V = '120';
   if (L !== 'pt') {
     document.documentElement.lang = L;
     document.write('<script src="i18n/' + L + '.js?v=' + window.APP_LANG_V + '"><\/script>');
@@ -1522,6 +1522,8 @@
   .aval-slot:empty { display: none; }
   .bonus-slot:empty { display: none; }
   .bonus-btn { display: block; margin-top: 12px; padding: 12px; border-radius: 12px; background: var(--red, #b41e1e); color: #fff; font-weight: 800; text-align: center; text-decoration: none; }
+  .bonus-dica { margin-top: 12px; font-size: 12.5px; }
+  .bonus-zap { display: block; margin-top: 8px; padding: 10px; border-radius: 12px; border: 1px solid var(--border, rgba(127,127,127,.35)); color: inherit; font-weight: 700; font-size: 13.5px; text-align: center; text-decoration: none; }
   .bonus-ok { display: block; width: 100%; margin-top: 8px; padding: 8px; background: none; border: 0; color: var(--text-dim); font-family: inherit; font-size: 12px; text-decoration: underline; cursor: pointer; }
   .qualif-slot:empty { display: none; }
   .qualif-acoes { display: flex; gap: 8px; margin-top: 12px; }
@@ -2934,7 +2936,7 @@
 const API_BASE = 'https://shape-de-elite-api.vercel.app';
 // Versão dos dados: MESMO número do sw.js (CACHE_NAME e V). Vai no endereço dos JSON pra página nova nunca
 // rodar com catálogo velho guardado pelo navegador.
-const APP_V = '119';
+const APP_V = '120';
 const STORAGE_KEY = 'shapedeelite_v1';
 const CALC_URL = 'https://shapedeelite.com.br/calculadora/'; // calc avulsa externa (casa canônica, com prioridade)
 
@@ -5619,6 +5621,9 @@ async function enviarAval() {
 // só no app do Shape, não no whats"). Quem ganhou é o servidor que diz (GET /api/bonus, lista congelada no banco).
 // "Já preenchi" esconde o cartão só neste aparelho (conveniência, não dado do aluno).
 const BONUS_ANAMNESE = 'https://forms.gle/kmVK8cvtqN1mu9qFA';
+// v120 (27/11/2026, caso Leônidas): foto que não sobe no Forms e exame que falta vão pelo WhatsApp de SUPORTE DA CONSULTORIA
+// (WhatsApp Business oficial, número passado pela Agentes; o 99971 do Shape descarta foto). O bot do 99971 aponta pra este cartão.
+const BONUS_SUPORTE = '555520131470';
 let _bonusConsult = null;
 function bonusEscondido() { try { return localStorage.getItem('shape_bonus_consult_ok_' + (state.user?.email || '')) === '1'; } catch (e) { return false; } }
 function bonusCardHtml() {
@@ -5641,6 +5646,8 @@ function bonusCardHtml() {
       <div class="aval-main">Teu bônus está liberado: <b>30 dias da Consultoria Método GH</b>, com treino e dieta montados só pra ti.</div>
       <div class="aval-sub">Pra começar, preenche a anamnese. É com ela que o teu protocolo individual é montado.</div>
       <a class="bonus-btn" href="${BONUS_ANAMNESE}" target="_blank" rel="noopener">Preencher a anamnese →</a>
+      <div class="aval-sub bonus-dica">Ainda sem exame? Envia a anamnese assim mesmo e manda o exame quando ficar pronto. A foto não subiu? Abre o link no Chrome ou no Safari, com uma conta Google, ou manda as fotos de frente, costas e perfil pelo WhatsApp do suporte da consultoria.</div>
+      <a class="bonus-zap" href="https://api.whatsapp.com/send?phone=${BONUS_SUPORTE}&text=${encodeURIComponent('Olá, sou aluno do Shape de Elite com o bônus da consultoria e vou mandar minhas fotos ou exames.')}" target="_blank" rel="noopener">💬 Mandar fotos ou exames pelo WhatsApp</a>
       <button type="button" class="bonus-ok" onclick="bonusJaPreenchi()">Já preenchi</button>
     </div>`;
 }
