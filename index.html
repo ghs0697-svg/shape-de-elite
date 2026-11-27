@@ -27,7 +27,7 @@
     else { var s = localStorage.getItem('shape_lang'); if (IDIOMAS_APP.indexOf(s) >= 0) L = s; }
   } catch (e) {}
   window.APP_LANG = L;
-  window.APP_LANG_V = '118';
+  window.APP_LANG_V = '119';
   if (L !== 'pt') {
     document.documentElement.lang = L;
     document.write('<script src="i18n/' + L + '.js?v=' + window.APP_LANG_V + '"><\/script>');
@@ -2705,7 +2705,7 @@
   </div>
 </div>
 
-<!-- Explicação geral das séries: aquecimento, ajuste e válidas (GH 18/11/2026). Cada parágrafo é um texto só, sem negrito no meio, pra tradução casar a frase inteira -->
+<!-- Explicação geral das séries: aquecimento, preparação e válidas (GH 18/11/2026; "ajuste" virou "preparação" na v119, GH 26/11 "2a"). Cada parágrafo é um texto só, sem negrito no meio, pra tradução casar a frase inteira -->
 <div class="install-modal" id="series-modal" style="z-index:90;" onclick="if(event.target.id==='series-modal')fechaSeries()">
   <div class="install-modal-box" style="max-width:520px;max-height:88vh;overflow-y:auto;" onclick="event.stopPropagation()">
     <h3>Como funcionam as séries</h3>
@@ -2715,7 +2715,7 @@
       <p>Prepara a articulação e o movimento pro peso que vem depois. Não é pra cansar: tem que terminar fácil.</p>
     </div>
     <div class="st-tipo">
-      <div class="st-topo"><span class="st-chip aj">Ajuste</span><span class="st-carga">carga média</span></div>
+      <div class="st-topo"><span class="st-chip aj">Preparação</span><span class="st-carga">carga média</span></div>
       <p>É pra tu sentir o peso e deixar o corpo pronto pra carga pesada, sem gastar energia. Também termina fácil, de propósito.</p>
     </div>
     <div class="st-tipo">
@@ -2726,7 +2726,7 @@
       <div class="st-sec-t">Exemplo: 4X de 8 a 12</div>
       <div class="st-ex">
         <span class="n">1</span><span class="st-chip aq">Aquecimento</span><span class="c">carga leve</span>
-        <span class="n">2</span><span class="st-chip aj">Ajuste</span><span class="c">carga média</span>
+        <span class="n">2</span><span class="st-chip aj">Preparação</span><span class="c">carga média</span>
         <span class="n">3</span><span class="st-chip val">Válida</span><span class="c">carga pesada</span>
         <span class="n">4</span><span class="st-chip val">Válida</span><span class="c">carga pesada</span>
       </div>
@@ -2934,7 +2934,7 @@
 const API_BASE = 'https://shape-de-elite-api.vercel.app';
 // Versão dos dados: MESMO número do sw.js (CACHE_NAME e V). Vai no endereço dos JSON pra página nova nunca
 // rodar com catálogo velho guardado pelo navegador.
-const APP_V = '118';
+const APP_V = '119';
 const STORAGE_KEY = 'shapedeelite_v1';
 const CALC_URL = 'https://shapedeelite.com.br/calculadora/'; // calc avulsa externa (casa canônica, com prioridade)
 
@@ -4235,6 +4235,9 @@ function openMghConsultoria() {
   if (c.link) window.open(c.link, '_blank', 'noopener');
 }
 
+// v119 (GH 26/11/2026: "tira o trimestral do shape, não é pra aparecer upsell da consultoria lá"): a faixa e o card da
+// consultoria (trimestral de aluno, R$ 647, com o vídeo do Método GH) estão desligados por "ativo": false no data/upsell.json.
+// O código fica, mas não volta sem ordem do GH. O card do bônus dos 25 primeiros (v116) é outro e continua.
 // Fora do Brasil a faixa e o card da consultoria não aparecem. Decisão do GH em 26/10: a consultoria é pautada em suporte
 // e ele não consegue dar suporte em outra língua, então ela não é vendida pra aluno de fora.
 const CONSULTORIA_FORA = false;
@@ -5821,7 +5824,7 @@ function seriesLido() { try { return localStorage.getItem('shape_series_lido') =
 function seriesFaixaHtml() {
   return `<button type="button" class="prog-faixa series-faixa" onclick="abreSeries()" aria-label="Abrir a explicação das séries">
       <span class="sf-ic" aria-hidden="true">📖</span>
-      <span class="pf-txt"><strong>Como funcionam as séries</strong><span>aquecimento, ajuste e válidas</span></span>
+      <span class="pf-txt"><strong>Como funcionam as séries</strong><span>aquecimento, preparação e válidas</span></span>
       ${seriesLido() ? '' : '<span class="sf-novo" aria-hidden="true"></span>'}
       <span class="pf-seta" aria-hidden="true">›</span>
     </button>`;
